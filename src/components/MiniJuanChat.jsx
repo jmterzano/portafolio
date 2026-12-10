@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { askMiniJuan, DEMO_MODE, MINI_JUAN_LIMITS } from "../lib/miniJuanClient.js";
+import { askMiniJuan, MINI_JUAN_LIMITS } from "../lib/miniJuanClient.js";
 import { createPortal } from "react-dom";
 import "./mini-juan-dock.css";
 import MiniJuanAvatar from "./MiniJuanAvatar.jsx";
@@ -95,7 +95,7 @@ export default function MiniJuanChat({ content, locale }) {
           <p>{content.description}</p>
           <div className="mini-juan-mode">
             <span className="mini-juan-mode__dot" />
-            {DEMO_MODE ? content.demo : content.live}
+            {content.identity}
           </div>
         </aside>
 
@@ -111,7 +111,7 @@ export default function MiniJuanChat({ content, locale }) {
           onToggle={(event) => setDockOpen(event.currentTarget.matches(":popover-open"))}>
           <div className="mini-dock-heading">
             <MiniJuanAvatar mood={avatarMood} compact />
-            <div><strong id="mini-dock-name">Mini Juan</strong><small>{busy || status === "error" ? statusLabel : DEMO_MODE ? content.demo : content.live}</small></div>
+            <div><strong id="mini-dock-name">Mini Juan</strong><small>{busy || status === "error" ? statusLabel : content.identity}</small></div>
             <button ref={closeRef} type="button" popoverTarget="mini-dock" popoverTargetAction="hide" aria-label={content.closeChat}>×</button>
           </div>
           {dockOpen && <ChatConversation {...chatProps} docked announce />}
