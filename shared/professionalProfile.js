@@ -33,6 +33,7 @@ export const portfolioData = {
         "Diseño, modernizo y evoluciono productos digitales con foco en C#, .NET, SQL Server y una entrega técnica que se pueda mantener en el tiempo.",
       primaryAction: "Explorar trayectoria",
       secondaryAction: "Hablar con Mini Juan",
+      portraitAlt: "Retrato de Juan con anteojos transparentes y remera negra",
       indicators: [
         { value: "5+", label: "años construyendo software" },
         { value: ".NET", label: "backend y sistemas legacy" },
@@ -198,6 +199,9 @@ export const portfolioData = {
       description:
         "Podés preguntarme por experiencia, tecnologías, proyectos o servicios. Respondo usando solamente información profesional pública y confirmada.",
       online: "Disponible para conversar",
+      greeting: "¿Charlamos?",
+      openChat: "Abrir el chat con Mini Juan",
+      closeChat: "Cerrar el chat con Mini Juan",
       demo: "Modo demo local",
       live: "OpenAI + Netlify",
       contextTitle: "Contexto profesional público y verificado",
@@ -211,6 +215,8 @@ export const portfolioData = {
       placeholder: "Preguntale algo a Mini Juan...",
       send: "Enviar",
       thinking: "Mini Juan está pensando",
+      speaking: "Mini Juan está respondiendo",
+      offline: "La respuesta se interrumpió",
       suggestions: [
         "¿Cuál es tu experiencia principal?",
         "¿En qué tecnologías trabajás?",
@@ -262,6 +268,7 @@ export const portfolioData = {
         "I design, modernize, and evolve digital products with a focus on C#, .NET, SQL Server, and technical delivery that stays maintainable over time.",
       primaryAction: "Explore experience",
       secondaryAction: "Talk to Mini Juan",
+      portraitAlt: "Portrait of Juan wearing clear glasses and a black T-shirt",
       indicators: [
         { value: "5+", label: "years building software" },
         { value: ".NET", label: "backend and legacy systems" },
@@ -427,6 +434,9 @@ export const portfolioData = {
       description:
         "Ask me about experience, technologies, projects, or services. I answer only with public, confirmed professional information.",
       online: "Ready to chat",
+      greeting: "Shall we chat?",
+      openChat: "Open chat with Mini Juan",
+      closeChat: "Close chat with Mini Juan",
       demo: "Local demo mode",
       live: "OpenAI + Netlify",
       contextTitle: "Public, verified professional context",
@@ -440,6 +450,8 @@ export const portfolioData = {
       placeholder: "Ask Mini Juan something...",
       send: "Send",
       thinking: "Mini Juan is thinking",
+      speaking: "Mini Juan is replying",
+      offline: "The reply was interrupted",
       suggestions: [
         "What is your main experience?",
         "Which technologies do you work with?",

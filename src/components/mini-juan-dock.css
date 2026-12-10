@@ -1,0 +1,138 @@
+.mini-dock-trigger,
+.mini-dock {
+  --dock-edge: max(1.15rem, env(safe-area-inset-right));
+  --dock-bottom: max(.75rem, env(safe-area-inset-bottom));
+  --mascot-height: 6.4rem;
+  position: fixed;
+  right: var(--dock-edge);
+}
+
+.mini-dock-trigger {
+  z-index: 25;
+  bottom: var(--dock-bottom);
+  display: grid;
+  place-items: center;
+  width: calc(var(--mascot-height) * .72);
+  height: var(--mascot-height);
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  color: var(--paper);
+  background: transparent;
+}
+
+.mini-dock-trigger .mini-avatar {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 4px #0009);
+}
+
+.mini-dock-greeting {
+  position: absolute;
+  right: 96%;
+  top: 22%;
+  padding: .5rem .75rem;
+  border: 1px solid #3e5359;
+  border-radius: .9rem .9rem .15rem .9rem;
+  background: #182025;
+  color: #e1f8f6;
+  font-size: .76rem;
+  font-weight: 650;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mini-dock-trigger:is(:hover, :focus-visible)[aria-expanded="false"] .mini-dock-greeting {
+  opacity: 1;
+  animation: none;
+}
+
+.mini-dock {
+  inset: auto var(--dock-edge) calc(var(--dock-bottom) + var(--mascot-height) + .25rem) auto;
+  width: min(23.5rem, calc(100vw - var(--dock-edge) * 2));
+  height: min(33rem, calc(100dvh - var(--dock-bottom) - var(--mascot-height) - 1.25rem));
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  color: var(--paper);
+  background: #10151b;
+  border: 1px solid #37434a;
+  border-radius: 1.1rem;
+  box-shadow: 0 18px 60px #0008;
+  transform-origin: bottom right;
+}
+
+.mini-dock:popover-open { display: flex; flex-direction: column; }
+.mini-dock-heading {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .8rem 1rem;
+  background: #192229;
+  border-bottom: 1px solid #324047;
+}
+.mini-dock-heading .mini-avatar { width: 2.5rem; height: 2.5rem; }
+.mini-dock-heading strong, .mini-dock-heading small { display: block; }
+.mini-dock-heading small { margin-top: .2rem; color: #9be4dc; font-size: .7rem; }
+.mini-dock-heading button {
+  margin-left: auto;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: .6rem;
+  background: transparent;
+  color: #d3dddf;
+  font-size: 1.5rem;
+}
+.mini-dock-heading button:hover { background: #28363c; }
+.mini-dock .mini-juan-chat { flex: 1; min-height: 0; padding: 0 .9rem .8rem; }
+.mini-dock .mini-juan-log { min-height: 4rem; max-height: none; overscroll-behavior: contain; }
+.mini-dock .mini-juan-suggestions { flex: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.mini-dock .mini-juan-form textarea { min-height: 3rem; height: 3rem; resize: none; }
+.mini-dock .mini-juan-form__footer .button { width: auto; }
+.mini-dock .chat-message p { overflow-wrap: anywhere; }
+
+@media (max-width: 560px), (max-height: 560px) {
+  .mini-dock-trigger, .mini-dock {
+    --dock-edge: max(.65rem, env(safe-area-inset-right));
+    --mascot-height: 4.4rem;
+  }
+  .mini-dock .mini-juan-form textarea { font-size: 1rem; }
+  .site-footer { padding-bottom: 5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mini-dock-trigger[aria-expanded="false"] .mini-dock-greeting { animation: mini-invite 5s ease both; }
+  .mini-dock-trigger:is(:hover, :focus-visible)[aria-expanded="false"] .mini-dock-greeting { animation: none; }
+  .mini-dock {
+    opacity: 0;
+    transform: translateY(.65rem) scale(.97);
+    transition: opacity .18s ease, transform .22s ease, display .22s allow-discrete, overlay .22s allow-discrete;
+  }
+  .mini-dock:popover-open { opacity: 1; transform: none; }
+  @starting-style {
+    .mini-dock:popover-open { opacity: 0; transform: translateY(.65rem) scale(.97); }
+  }
+}
+@keyframes mini-invite {
+  0%, 10%, 100% { opacity: 0; transform: translateY(.25rem); }
+  20%, 83% { opacity: 1; transform: none; }
+}
+
+/* Follow the first stretch of the page, then settle in the corner. */
+@media (min-width: 1080px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .mini-dock-trigger, .mini-dock:popover-open {
+      animation: mini-dock-travel linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 580px;
+    }
+    .mini-dock { max-height: calc(82dvh - var(--mascot-height) - 2rem); }
+  }
+}
+@keyframes mini-dock-travel {
+  from { translate: 0 -16vh; }
+  to { translate: 0 0; }
+}

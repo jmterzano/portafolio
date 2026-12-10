@@ -1,0 +1,61 @@
+.mini-avatar {
+  display: inline-block;
+  position: relative;
+  width: 14.4rem;
+  height: 14.4rem;
+  vertical-align: middle;
+}
+
+.mini-avatar svg { width: 100%; height: 100%; overflow: visible; }
+.mini-avatar--compact svg { overflow: hidden; }
+.mini-avatar--compact { width: 2.3rem; height: 2.3rem; }
+.avatar-head { transform-origin: 100px 157px; }
+.avatar-eyes { transform-box: fill-box; transform-origin: center; }
+.avatar-speech { display: none; transform-origin: 94px 141px; }
+.avatar-wave { transform-origin: 126px 172px; }
+.avatar-beacon { filter: drop-shadow(0 0 3px #30d9d977); }
+
+.mini-avatar--thinking .avatar-head { transform: rotate(-4deg); }
+.mini-avatar--thinking .avatar-gaze { transform: translate(2px, -1.4px); }
+.mini-avatar--thinking .avatar-brows { transform: translateY(-1.5px); }
+.mini-avatar--listening .avatar-head { transform: rotate(2deg); }
+.mini-avatar--error .avatar-brows { transform: translateY(1.7px); }
+.mini-avatar--speaking .avatar-smile { display: none; }
+.mini-avatar--speaking .avatar-speech { display: inline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .avatar-head { transition: transform 250ms ease-in-out; }
+  .mini-avatar--idle:not(.mini-avatar--compact) .avatar-head { animation: avatar-rest 5.6s ease-in-out infinite; }
+  .avatar-eyes { animation: avatar-blink 5.1s linear infinite; }
+  .mini-avatar--idle .avatar-wave { animation: avatar-wave 6.8s ease-in-out infinite; }
+  .mini-avatar--thinking .avatar-beacon { animation: avatar-pulse .85s ease-in-out infinite alternate; }
+  .mini-avatar--speaking .avatar-head { animation: avatar-nod 1.45s ease-in-out infinite; }
+  .mini-avatar--speaking .avatar-speech { animation: avatar-articulate .52s ease-in-out infinite; }
+}
+
+@keyframes avatar-wave {
+  0%, 24%, 100% { transform: rotate(0); }
+  5%, 15% { transform: rotate(12deg); }
+  10%, 20% { transform: rotate(-7deg); }
+}
+@keyframes avatar-pulse {
+  to { opacity: .48; }
+}
+
+@keyframes avatar-rest {
+  0%, 100% { transform: rotate(-.8deg); }
+  55% { transform: translateY(-1.6px) rotate(1deg); }
+}
+@keyframes avatar-blink {
+  0%, 90%, 94%, 100% { transform: scaleY(1); }
+  92% { transform: scaleY(.08); }
+}
+@keyframes avatar-nod {
+  0%, 100% { transform: rotate(-1deg); }
+  48% { transform: translateY(1.4px) rotate(1.5deg); }
+}
+@keyframes avatar-articulate {
+  0%, 100% { transform: scale(.95, .35); }
+  42% { transform: scale(.88, 1.12); }
+  72% { transform: scale(1.04, .7); }
+}

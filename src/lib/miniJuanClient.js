@@ -12,11 +12,11 @@ const DEMO_MODE = import.meta.env.VITE_MINI_JUAN_DEMO === "true" || import.meta.
 const wait = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
 
 async function streamLocalText(text, onDelta) {
-  const chunks = text.match(/.{1,18}(?:\s|$)/g) ?? [text];
+  const chunks = text.match(/\s*\S+\s*|\s+/gu) ?? [];
 
   for (const chunk of chunks) {
     onDelta(chunk);
-    await wait(18);
+    await wait(36);
   }
 }
 
@@ -99,6 +99,7 @@ export async function askMiniJuan({ message, history, locale, onDelta }) {
   };
 
   if (DEMO_MODE) {
+    await wait(350);
     await streamLocalText(getDemoAnswer(normalized, locale), onDelta);
     return { mode: "demo" };
   }

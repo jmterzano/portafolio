@@ -126,7 +126,13 @@ function Header({ content, locale, activeSection }) {
 
         <div className="site-header__actions">
           <LanguageSwitch locale={locale} />
-          <button className="menu-toggle" type="button" onClick={() => setMenuOpen((current) => !current)} aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"}>
+          <button
+            className="menu-toggle"
+            type="button"
+            onClick={() => setMenuOpen((current) => !current)}
+            aria-expanded={menuOpen}
+            aria-label={locale === "en" ? (menuOpen ? "Close navigation" : "Open navigation") : (menuOpen ? "Cerrar navegación" : "Abrir navegación")}
+          >
             <Icon name={menuOpen ? "close" : "menu"} />
           </button>
         </div>
@@ -163,26 +169,16 @@ function Hero({ content }) {
         </div>
       </div>
 
-      <div className="hero-console" data-reveal>
-        <div className="hero-console__grain" />
-        <div className="hero-console__header">
-          <span>PROFILE_SIGNAL</span>
-          <span className="hero-console__live"><i /> LIVE</span>
+      <figure className="hero-portrait" data-reveal>
+        <div className="hero-portrait__stage">
+          <img src="/juan-terzano.jpg" width="814" height="1280" fetchPriority="high"
+            alt={hero.portraitAlt} className="hero-portrait__photo" />
         </div>
-        <div className="hero-console__content">
-          <div className="hero-console__avatar"><MiniJuanAvatar /></div>
-          <div className="hero-console__message">
-            <span>MINI JUAN</span>
-            <p>{content.miniJuan.intro}</p>
-            <button type="button" onClick={() => scrollToId("mini-juan")}>{content.hero.secondaryAction}<Icon name="arrow" size={16} /></button>
-          </div>
-        </div>
-        <div className="hero-console__metrics">
-          <span><i /> C# / .NET</span>
-          <span><i /> SQL SERVER</span>
-          <span><i /> FULL STACK</span>
-        </div>
-      </div>
+        <figcaption>
+          <strong>{brand.name}</strong>
+          <span>{brand.location}</span>
+        </figcaption>
+      </figure>
     </section>
   );
 }
@@ -223,7 +219,7 @@ function Experience({ content }) {
     <section id="trayectoria" className="experience-section section-shell section-anchor" aria-labelledby="experience-title">
       <SectionHeading
         id="experience-title"
-        label="02 / EXPERIENCIA"
+        label={isEnglish ? "02 / EXPERIENCE" : "02 / EXPERIENCIA"}
         title={isEnglish ? "Experience with systems that have to keep moving." : "Experiencia en sistemas que tienen que seguir funcionando."}
         copy={isEnglish ? "A path across .NET backend, full-stack delivery, legacy modernization, data, and technical leadership." : "Un recorrido entre backend .NET, entrega full stack, modernización de legacy, datos y liderazgo técnico."}
       />
@@ -262,7 +258,7 @@ function Projects({ content }) {
     <section id="proyectos" className="projects-section section-shell section-anchor" aria-labelledby="projects-title">
       <SectionHeading
         id="projects-title"
-        label="03 / PROYECTOS"
+        label={isEnglish ? "03 / PROJECTS" : "03 / PROYECTOS"}
         title={isEnglish ? "Selected work, explained with technical context." : "Trabajo seleccionado, explicado con contexto técnico."}
         copy={isEnglish ? "Each card focuses on the type of problem, the technology used, and the way it was approached." : "Cada tarjeta pone el foco en el tipo de problema, la tecnología usada y la forma de encararlo."}
       />
@@ -319,7 +315,7 @@ function Services({ content }) {
     <section id="servicios" className="services-section section-shell section-anchor" aria-labelledby="services-title">
       <SectionHeading
         id="services-title"
-        label="05 / SERVICIOS"
+        label={isEnglish ? "05 / SERVICES" : "05 / SERVICIOS"}
         title={isEnglish ? "Technical support for products that need to move forward." : "Acompañamiento técnico para productos que necesitan avanzar."}
         copy={isEnglish ? "For a web product, an existing system, a complex integration, or a focused technical improvement." : "Para un producto web, un sistema existente, una integración compleja o una mejora técnica puntual."}
       />
